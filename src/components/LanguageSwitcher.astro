@@ -1,0 +1,28 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import type { Locale } from "../i18n/translations";
+import { cn } from "@/lib/utils";
+import { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label, class: className, ...props } = Astro.props;
+
+const targetLocale = locale === "en" ? "ar" : "en";
+
+const targetUrl = getRelativeLocaleUrl(targetLocale);
+---
+
+<a
+  href={targetUrl}
+  lang={targetLocale}
+  aria-label={label}
+  class={cn("language-switcher", className)}
+  {...props}
+>
+  {label}
+</a>

@@ -8,6 +8,12 @@ import MailIcon from "./icons/MailIcon.astro";
 import PhoneIcon from "./icons/PhoneIcon.astro";
 import Underline from "./common/Underline.astro";
 import PageContainer from "./common/PageContainer.astro";
+import {
+  getLocaleFromUrl,
+  getLocalizedPath,
+  useTranslations,
+} from "@/i18n/utils";
+import { normalizePath } from "node_modules/astro/dist/core/viteUtils";
 
 const socialIconByLabel = {
   Instagram: "instagram",
@@ -26,6 +32,27 @@ const socials = siteConfig.socials.map((item) => ({
   //   "link-45deg",
 }));
 const currentYear = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+const localizedNavigation = footerNavigation.map((item) => {
+  const href = getLocalizedPath(locale, item.href);
+
+  const normalizedHref = normalizePath(href);
+  const normalizedCurrentPath = normalizePath(currentPath);
+
+  return {
+    ...item,
+    localizedHref: href,
+    isActive:
+      normalizedCurrentPath === normalizedHref ||
+      normalizedCurrentPath.startsWith(`${normalizedHref}/`),
+  };
+});
+
+const homeUrl = getLocalizedPath(locale, "/");
 ---
 
 <footer
@@ -36,8 +63,9 @@ const currentYear = new Date().getFullYear();
       class="grid gap-10 py-24 text-center md:grid-cols-1 md:items-center md:gap-8 md:text-left"
     >
       <div class="flex flex-col gap-9 md:gap-14">
-        <Heading level={2} class:list={["font-normal"]}>
-          Let's work <span class="italic"> together</span>.
+        <Heading level={2} class="text-start font-normal">
+          {t.contact.subheading}
+          <!-- Let's work <span class="italic"> together</span>. -->
         </Heading>
 
         <div
@@ -58,7 +86,7 @@ const currentYear = new Date().getFullYear();
               class="group text-muted-foreground relative inline-flex items-center gap-2 bg-neutral-50 p-2 text-lg tracking-tight transition duration-300 ease-in-out hover:bg-neutral-100 sm:p-3 lg:p-4 dark:bg-neutral-900 dark:hover:bg-neutral-800"
             >
               <PhoneIcon class="size-5" />
-              +63 945 510 2063
+              <span dir="ltr"> +63 945 510 2063 </span>
             </a>
 
             <!-- <a
@@ -72,10 +100,11 @@ const currentYear = new Date().getFullYear();
 
           <div>
             <a
-              href="/contact"
+              href={locale === "en" ? "/contact" : `/${locale}/contact`}
               class="group text-muted-foreground border-border relative inline-flex items-center gap-2 border p-2 tracking-tight uppercase italic transition duration-300 ease-in-out hover:border-transparent hover:bg-neutral-50 sm:p-3 lg:p-4 dark:hover:bg-neutral-900"
             >
-              Send me a message
+              <!-- Send me a message -->
+              {t.contact.description}
               <ArrowIcon class="text-muted-foreground ms-auto size-5" />
             </a>
           </div>
@@ -104,8 +133,8 @@ const currentYear = new Date().getFullYear();
       >
         <div class="flex w-full flex-col items-center md:items-start">
           <p class="text-muted-foreground mb-5 text-left text-sm">
-            <!-- {item.section} -->
-            Navigation
+            <!-- Navigation -->
+            {t.footer.navigation}
           </p>
 
           <nav aria-label="Footer navigation" class="">
@@ -113,13 +142,18 @@ const currentYear = new Date().getFullYear();
               class="flex flex-wrap justify-center gap-8 md:justify-start lg:gap-10"
             >
               {
-                footerNavigation.map((item) => (
+                localizedNavigation.map((item) => (
                   <li>
                     <a
-                      href={item.href}
+                      href={item.localizedHref}
                       class="group text-foreground relative block w-fit text-base uppercase"
+                      aria-current={item.isActive ? "page" : undefined}
                     >
-                      {item.label}
+                      {
+                        t.navigation[
+                          item.key.toLocaleLowerCase() as keyof typeof t.navigation
+                        ]
+                      }
                       <span class="ease-brand bg-foreground absolute -bottom-1 left-0 h-px w-0 transition-all duration-300 group-hover:w-full rtl:right-0 rtl:left-auto" />
                     </a>
                   </li>
@@ -131,8 +165,8 @@ const currentYear = new Date().getFullYear();
 
         <div class="flex w-full flex-col items-center md:items-end">
           <p class="text-muted-foreground mb-5 text-left text-sm">
-            <!-- {item.section} -->
-            Social
+            <!-- Social -->
+            {t.footer.social}
           </p>
 
           <nav class="flex flex-wrap gap-6">
@@ -167,7 +201,7 @@ const currentYear = new Date().getFullYear();
       <div class="text-center">
         <p class="text-muted-foreground text-sm">
           &copy; {currentYear}{" "}
-          {siteConfig.name}. All rights reserved.
+          {t.name}. {t.footer.copyright}
         </p>
         <!-- <p>© 2026 Maren Voss · Photographer, Lisbon, Portugal</p> -->
       </div>

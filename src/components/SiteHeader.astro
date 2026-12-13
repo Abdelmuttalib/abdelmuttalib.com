@@ -1,88 +1,72 @@
 ---
 import { navigation, siteConfig } from "@/config/site";
-import {
-  formatDate,
-  blogHref,
-  readingLabel,
-  visibleBlogs,
-  type Blog,
-} from "@/lib/blogs";
 import PageContainer from "./common/PageContainer.astro";
-
-// interface Props {
-//   blogs: Blog[];
-// }
+import {
+  getLocaleFromUrl,
+  getLocalizedPath,
+  useTranslations,
+} from "@/i18n/utils";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 const currentPath = Astro.url.pathname;
-// const posts = visibleBlogs(Astro.props.posts);
-// /* Inlined so the palette still returns results if /search-index.json fails. */
-// const searchFallback = posts.slice(0, 12).map((post) => ({
-//   title: post.data.title,
-//   excerpt: post.data.excerpt,
-//   href: blogHref(post),
-//   author: post.data.author.name,
-//   category: post.data.category,
-//   date: formatDate(post.data.date),
-//   reading: readingLabel(post),
-// }));
+
 const isCurrentPath = (href: string) =>
   currentPath === href || (href !== "/" && currentPath.startsWith(href));
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
+const localizedNavigation = navigation.map((item) => {
+  const href = getLocalizedPath(locale, item.href);
+
+  const normalizedHref = normalizePath(href);
+  const normalizedCurrentPath = normalizePath(currentPath);
+
+  return {
+    ...item,
+    localizedHref: href,
+    isActive:
+      normalizedCurrentPath === normalizedHref ||
+      normalizedCurrentPath.startsWith(`${normalizedHref}/`),
+  };
+});
+
+const homeUrl = getLocalizedPath(locale, "/");
 ---
 
 <header class="site-header w-full">
   <PageContainer>
     <div class="flex h-14 items-center justify-between gap-6 sm:h-18">
-      <a href="/" class="text-lg font-medium tracking-tight uppercase"
+      <a href={homeUrl} class="text-lg font-medium tracking-tight uppercase"
         >{siteConfig.name}</a
       >
 
-      <div class="flex items-center gap-5">
+      <div class="flex items-center gap-8">
         <nav
           class="hidden items-center gap-6 text-lg md:flex lg:gap-8"
           aria-label="Primary navigation"
         >
           {
-            navigation.map((item) => (
+            localizedNavigation.map((item) => (
               <a
-                href={item.href}
+                href={item.localizedHref}
                 class="nav-link tracking-normal"
-                aria-current={isCurrentPath(item.href) ? "page" : undefined}
+                aria-current={item.isActive ? "page" : undefined}
               >
-                {item.label}
+                {/* {item.label} */}
+                {
+                  t.navigation[
+                    item.key.toLocaleLowerCase() as keyof typeof t.navigation
+                  ]
+                }
               </a>
             ))
           }
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-4">
-          <!-- <a
-          href="/search/"
-          class="icon-btn"
-          aria-label="Search this site"
-          aria-haspopup="dialog"
-          aria-controls="site-search-dialog"
-          data-search-toggle
-        >
-          <svg
-            aria-hidden="true"
-            class="h-[1.05rem] w-[1.05rem]"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <circle
-              cx="11"
-              cy="11"
-              r="6.5"
-              stroke="currentColor"
-              stroke-width="1.75"></circle>
-            <path
-              d="m16 16 4 4"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"></path>
-          </svg>
-        </a> -->
-
+        <div class="flex items-center gap-2 sm:gap-4 md:gap-6">
           <button
             type="button"
             class="ml-1 block"
@@ -120,6 +104,12 @@ const isCurrentPath = (href: string) =>
             </svg>
           </button>
 
+          <LanguageSwitcher
+            locale={locale}
+            label={t.language.switch}
+            class="hidden sm:block"
+          />
+
           <button
             type="button"
             class="icon-btn md:hidden"
@@ -139,7 +129,7 @@ const isCurrentPath = (href: string) =>
                 stroke-width="1.75"
                 stroke-linecap="round"></path>
             </svg>
-            <span class="sr-only">Open navigation menu</span>
+            <span class="sr-only">{t.navigation.openMenu}</span>
           </button>
         </div>
       </div>
@@ -158,12 +148,12 @@ const isCurrentPath = (href: string) =>
   <div
     class="border-border flex items-center justify-between gap-6 border-b px-6 py-4"
   >
-    <a href="/" class="wordmark">{siteConfig.name}</a>
+    <a href={homeUrl} class="text-lg">{siteConfig.name}</a>
     <button
       type="button"
       class="icon-btn"
       data-mobile-menu-close
-      aria-label="Close navigation menu"
+      aria-label={t.navigation.closeMenu}
     >
       <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none">
         <path
@@ -178,18 +168,28 @@ const isCurrentPath = (href: string) =>
   <nav class="px-6 py-4" aria-label="Mobile navigation">
     <ul>
       {
-        navigation.map((item) => (
+        localizedNavigation.map((item) => (
           <li>
             <a
-              href={item.href}
-              aria-current={isCurrentPath(item.href) ? "page" : undefined}
-              class="border-border aria-[current=page]:text-accent block border-b py-4 text-2xl font-medium tracking-tight"
+              href={item.localizedHref}
+              aria-current={item.isActive ? "page" : undefined}
+              class="border-border aria-[current=page]:text-accent block border-b py-4 text-2xl"
             >
-              {item.label}
+              {
+                t.navigation[
+                  item.key.toLocaleLowerCase() as keyof typeof t.navigation
+                ]
+              }
             </a>
           </li>
         ))
       }
+
+      <LanguageSwitcher
+        locale={locale}
+        label={t.language.switch}
+        class="border-border aria-[current=page]:text-accent block border-b py-4 text-2xl"
+      />
     </ul>
   </nav>
 </div>

@@ -1,0 +1,30 @@
+---
+import SiteHeader from "@/components/SiteHeader.astro";
+import "../../styles/global.css";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { siteConfig } from "@/config/site";
+import { Locale } from "@/i18n/translations";
+import Layout from "@/layouts/Layout.astro";
+import Home from "../home.astro";
+import Expertise from "../Expertise.astro";
+import Experience from "../Experience.astro";
+import Projects from "../projects.astro";
+import Blogs from "../blogs.astro";
+import Contact from "../contact.astro";
+
+interface Props {
+  locale: Locale;
+  translations: (typeof import("@/i18n/translations").translations)[Locale];
+}
+
+const { locale, translations: t } = Astro.props;
+---
+
+<Layout title="Abdelmuttalib Ahmed" locale={locale} translations={t}>
+  <Home />
+  <Expertise />
+  <Experience />
+  <Projects />
+  <Blogs />
+  <Contact />
+</Layout>

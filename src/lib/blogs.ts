@@ -1,6 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { categories, categorySlug, type Category } from "@/config/categories";
 import { siteConfig } from "@/config/site";
+import { Locale } from "@/i18n/translations";
 
 export type Blog = CollectionEntry<"blogs">;
 export { categories, categorySlug, type Category };
@@ -35,7 +36,10 @@ export const readingMinutes = (blog: Blog) => {
   return Math.max(1, Math.round(words / 220));
 };
 
-export const readingLabel = (blog: Blog) => `${readingMinutes(blog)} min read`;
+export const readingLabel = (blog: Blog, locale: Locale = "en") =>
+  locale === "en"
+    ? `${readingMinutes(blog)} min read`
+    : `${readingMinutes(blog)} دقيقة قراءة`;
 
 export const getFeatured = (posts: Blog[], limit = 5) =>
   visibleBlogs(posts)

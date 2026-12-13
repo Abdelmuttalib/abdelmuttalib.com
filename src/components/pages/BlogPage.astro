@@ -1,0 +1,308 @@
+---
+import Heading from "@/components/ui/Heading.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getLocalizedPath, useTranslations } from "@/i18n/utils";
+import { visibleBlogs } from "@/lib/blogs";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import PageContainer from "@/components/common/PageContainer.astro";
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+
+const blogs = visibleBlogs(await getCollection("blogs"));
+
+const t = useTranslations(locale as "en" | "ar");
+---
+
+<Layout title={t.blog.title} locale={locale as "en" | "ar"} translations={t}>
+  <main id="main-content">
+    <PageContainer>
+      <div class="grid grid-cols-1 gap-28 py-32">
+        <!-- Header -->
+        <header class="flex w-full flex-col gap-4">
+          <div class="flex flex-col gap-6 md:flex-row md:justify-between">
+            <Heading level={1} class="uppercase"> {t.blog.title} </Heading>
+
+            <!-- <BodyText variant="base/normal" class="leading-6 md:max-w-xs">
+          Real projects that show how we think, work, and solve problems
+          effectively together.
+        </BodyText> -->
+          </div>
+        </header>
+
+        <section
+          class="border-border grid w-full grid-cols-1 gap-4 gap-y-32 border-t py-10 sm:gap-8 lg:grid-cols-2"
+        >
+          {
+            blogs.map((blog) => (
+              <a
+                href={getLocalizedPath(
+                  locale as "en" | "ar",
+                  `/blog/${blog.id}/`,
+                )}
+                class="group block"
+              >
+                <article class="flex flex-col gap-4">
+                  <div>
+                    {blog.data.cover && (
+                      <figure class="relative aspect-video overflow-hidden rounded-xl">
+                        <Image
+                          src={blog.data.cover}
+                          alt={blog.data.coverAlt ?? ""}
+                          widths={[640, 960, 1200, 1600, 2000]}
+                          sizes="(min-width: 1200px) 1200px, 100vw"
+                          loading="eager"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                        {/* {blog.data.creditName && (
+                      <figcaption>
+                        {blog.data.creditUrl ? (
+                          <a
+                            href={blog.data.creditUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="underline underline-offset-2"
+                          >
+                            {blog.data.creditName}
+                          </a>
+                        ) : (
+                          blog.data.creditName
+                        )}
+                      </figcaption>
+                    )} */}
+                      </figure>
+                    )}
+                  </div>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center gap-3 text-sm font-medium uppercase tabular-nums">
+                      <time
+                        datetime={blog.data.date.toISOString()}
+                        class="text-muted-foreground"
+                      >
+                        {blog.data.date.toLocaleDateString(
+                          locale === "ar" ? "ar" : "en-US",
+                          {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          },
+                        )}
+                      </time>
+
+                      {/* <span class="text-muted-foreground">•</span>
+
+                  <span class="text-muted-foreground">
+                    {blog.data.tags?.[0] ?? "Article"}
+                  </span> */}
+                    </div>
+
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="flex flex-col gap-6">
+                        {/* <h2 class="group-hover:text-accent text-xl tracking-tight transition-colors">
+                      {blog.data.title}
+                    </h2> */}
+
+                        {/* <Heading level={6} as="h2">
+                      {blog.data.title}
+                    </Heading> */}
+
+                        <h2 class="group-hover:text-accent font- max-w-sm text-2xl tracking-[-.03em] transition-colors">
+                          {blog.data.title}
+                          {/* Editorial layout science for the web */}
+                        </h2>
+
+                        {/* <p class="text-muted-foreground line-clamp-2 max-w-3xl leading-6">
+                      {blog.data.excerpt}
+                    </p> */}
+                      </div>
+                    </div>
+
+                    {/* {blog.data.tags?.length > 0 && (
+                  <div class="flex flex-wrap gap-2">
+                    {blog.data.tags.map((tag) => (
+                      <span class="text-muted-foreground border-border rounded-md border px-2 py-1 text-xs">
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )} */}
+                  </div>
+                </article>
+              </a>
+            ))
+          }
+        </section>
+      </div>
+    </PageContainer>
+  </main>
+
+  <script is:inline>
+    document.querySelectorAll("[data-copy-link]").forEach((button) => {
+      const status = button.parentElement?.querySelector("[data-copy-status]");
+
+      button.addEventListener("click", async () => {
+        const url = button.getAttribute("data-copy-url");
+        if (!url) return;
+
+        try {
+          if (!navigator.clipboard?.writeText)
+            throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(url);
+          if (status) status.textContent = "Link copied";
+        } catch {
+          if (status) status.textContent = "Copy failed";
+        }
+      });
+    });
+
+    /* Progressive enhancement: every code block in the article body gets a copy
+       button, added client-side so the rendered HTML stays plain. */
+    document.querySelectorAll(".prose pre").forEach((pre, index) => {
+      if (pre.closest(".code-copy-frame")) return;
+
+      const code = pre.querySelector("code");
+      const frame = document.createElement("div");
+      const button = document.createElement("button");
+      const liveRegion = document.createElement("span");
+      const labelId = `code-copy-${index}`;
+
+      frame.className = "code-copy-frame";
+      button.type = "button";
+      button.className = "code-copy-button";
+      button.setAttribute("aria-describedby", labelId);
+      button.textContent = "Copy";
+      liveRegion.id = labelId;
+      liveRegion.className = "sr-only";
+      liveRegion.setAttribute("aria-live", "polite");
+
+      pre.parentNode?.insertBefore(frame, pre);
+      frame.append(pre, button, liveRegion);
+
+      button.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard?.writeText)
+            throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(
+            code?.textContent ?? pre.textContent ?? "",
+          );
+          button.textContent = "Copied";
+          liveRegion.textContent = "Code copied";
+        } catch {
+          button.textContent = "Failed";
+          liveRegion.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+        }, 1800);
+      });
+    });
+  </script>
+
+  <style>
+    .post-meta {
+      column-gap: 0.55rem;
+    }
+
+    /* The byline is a sentence, not a list of dotted items, so it lays out as
+       inline text and keeps normal word spacing instead of the flex gap. */
+    .post-meta__byline {
+      display: inline;
+    }
+
+    .post-meta__link {
+      color: var(--foreground);
+    }
+
+    /* Mirrors `.meta > *`: the dot only takes its 2px box inside a flex item. */
+    .post-meta__dates > * {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .post-meta__dates > * + *::before {
+      width: 2px;
+      height: 2px;
+      content: "";
+      background: var(--muted-foreground);
+      border-radius: 50%;
+    }
+
+    /* Once the row no longer fits, date and read time drop to a line of their
+       own rather than orphaning the read time under the byline. */
+    @media (max-width: 40rem) {
+      .post-meta__dates {
+        flex-basis: 100%;
+      }
+
+      .post-meta__dates::before {
+        display: none;
+      }
+    }
+
+    .article-title {
+      margin: 1.25rem 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 6.5vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      text-wrap: balance;
+      word-break: break-word;
+    }
+
+    /* Only the block margins are set here: the inline `auto` margins come from
+       `.inner` and must survive, or the wide feature image stops centering. */
+    .article-image {
+      margin-top: 3rem;
+      margin-bottom: 0;
+    }
+
+    /* Capped so an unusually tall cover cannot push the article's first
+       paragraph below the fold. */
+    .article-image :global(img) {
+      max-height: 48rem;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .article-image figcaption {
+      max-width: var(--layout-content);
+      margin: 0.75rem auto 0;
+      color: var(--muted-foreground);
+      font-size: 0.8125rem;
+    }
+
+    .share-btn {
+      display: inline-grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      padding: 0;
+      border-radius: var(--radius-full);
+      transition:
+        border-color var(--duration) var(--ease-out),
+        color var(--duration) var(--ease-out),
+        transform var(--duration) var(--ease-out);
+    }
+
+    .share-btn:hover,
+    .share-btn:focus-visible {
+      border-color: color-mix(in srgb, var(--lime) 45%, var(--border));
+      color: var(--lime);
+      transform: translateY(-2px);
+    }
+  </style>
+</Layout>

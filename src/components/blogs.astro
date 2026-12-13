@@ -5,12 +5,16 @@ import { Image } from "astro:assets";
 import BodyText from "./ui/BodyText.astro";
 import ArrowIcon from "./icons/ArrowIcon.astro";
 import PageContainer from "./common/PageContainer.astro";
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
 
 const blogs = await getCollection("blogs");
 
 const recentBlogs = blogs
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section id="blog" class="text-foreground py-12 md:py-44 lg:py-60">

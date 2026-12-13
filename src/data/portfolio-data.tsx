@@ -113,7 +113,7 @@ export const PORTFOLIO_DATA = {
   about:
     "Full Stack Engineer with experience building scalable web platforms, interactive 3D visualization systems, and modern product experiences.",
   summary:
-    "I've played a pivotal role in driving product development from inception to fruition, contributing effectively to multiple successful projects. I thrive in a collaborative environment, working seamlessly with cross-functional teams to deliver high-quality solutions. My journey spans over 5 years of experience in working remotely with companies all around the world.",
+    "I've played a pivotal role in driving product development from inception to fruition, contributing effectively to multiple successful projects. I thrive in a collaborative environment, working seamlessly with cross-functional teams to deliver high-quality solutions. My journey spans over 4 years of experience in working remotely with companies all around the world.",
   avatarUrl: "/images/personal-avatar.png",
   // avatarUrl: "https://avatars.githubusercontent.com/u/54845047?v=4",
   personalWebsiteUrl: "https://abdelmuttalib.com",

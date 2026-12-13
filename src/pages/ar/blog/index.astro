@@ -1,0 +1,8 @@
+---
+import BlogPage from "@/components/pages/BlogPage.astro";
+import { getLocaleFromUrl } from "@/i18n/utils";
+
+const locale = getLocaleFromUrl(Astro.url);
+---
+
+<BlogPage locale={locale} />

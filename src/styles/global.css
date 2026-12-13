@@ -2,11 +2,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @source "../**/*.{astro,ts,md,mdx}";
 
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
 @font-face {
-  font-family: "Geist Variable";
+  font-family: "Inter Variable";
   src:
-    url("/fonts/Geist-Variable.woff2") format("woff2-variations"),
-    url("/fonts/Geist-Variable.woff2") format("woff2");
+    url("/fonts/inter-var-latin.woff2") format("woff2-variations"),
+    url("/fonts/inter-var-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -17,16 +19,6 @@
   src:
     url("/fonts/GeistMono-Variable.woff2") format("woff2-variations"),
     url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter Variable";
-  src:
-    url("/fonts/inter-var-latin.woff2") format("woff2-variations"),
-    url("/fonts/inter-var-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -53,6 +45,8 @@ html {
  * mapping here when you want a token available as a utility in markup.
  */
 @theme inline {
+  --font-arabic: "IBM Plex Sans Arabic", sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -242,6 +236,10 @@ Accent: #B6FF65
     font-size: 1rem;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+  }
+
+  [lang="ar"] body {
+    font-family: var(--font-arabic);
   }
 
   img,

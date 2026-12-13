@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+
+import { useTranslations } from "@/i18n/utils";
+
+import { visibleBlogs } from "@/lib/blogs";
+import BlogArticlePage from "@/components/pages/BlogArticlePage.astro";
+
+export async function getStaticPaths() {
+  const blogs = await getCollection("blogs");
+
+  return blogs.map((blog) => ({
+    params: {
+      slug: blog.id,
+    },
+    props: {
+      blog,
+      blogs,
+    },
+  }));
+}
+
+const { blog } = Astro.props;
+
+const locale = "ar";
+const t = useTranslations(locale);
+---
+
+<BlogArticlePage blog={blog} locale={locale} translations={t} />

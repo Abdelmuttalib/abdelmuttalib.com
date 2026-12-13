@@ -1,4 +1,21 @@
+---
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
 <div>
+  <div
+    id="contact-form-translations"
+    data-sending={t.contact.form.sending}
+    data-send={t.contact.form.send}
+    data-success={t.contact.form.success}
+    data-error={t.contact.form.error}
+    hidden
+  >
+  </div>
+
   <form
     id="contact-form"
     method="POST"
@@ -18,13 +35,13 @@
         <label
           for="name"
           class="text-muted-foreground sr-only text-xs uppercase"
-          >Your name</label
+          >{t.contact.form.name}</label
         >
         <input
           id="name"
           type="text"
           name="name"
-          placeholder="Name"
+          placeholder={t.contact.form.name}
           required
           class="text-foreground border-muted-foreground/20 focus:border-foreground disabled:bg-muted/10 border-b py-3 focus:outline-none disabled:opacity-50 sm:text-base md:text-lg"
         />
@@ -33,13 +50,13 @@
         <label
           for="email"
           class="text-muted-foreground sr-only text-xs uppercase"
-          >Your email</label
+          >{t.contact.form.email}</label
         >
         <input
           id="email"
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder={t.contact.form.email}
           required
           class="text-foreground border-muted-foreground/20 focus:border-foreground disabled:bg-muted/10 border-b py-3 focus:outline-none disabled:opacity-50 sm:text-base md:text-lg"
         />
@@ -50,7 +67,7 @@
       <label
         for="service"
         class="text-muted-foreground sr-only text-xs uppercase"
-        >What can I help you with?</label
+        >{t.contact.form.subject}</label
       >
       <select
         id="service"
@@ -58,18 +75,34 @@
         required
         class="text-foreground border-muted-foreground/20 focus:border-foreground disabled:bg-muted/10 border-b py-3 focus:outline-none disabled:opacity-50 sm:text-base md:text-lg"
       >
-        <option value="New Website">New Website</option>
-        <option value="Website Redesign">Website Redesign</option>
-        <option value="E-commerce">E-commerce</option>
-        <option value="Web Application">Web Application</option>
-        <option value="Wordpress Development">Wordpress Development</option>
-        <option value="Shopify Development">Shopify Development</option>
-        <option value="SEO & Search Visibility">SEO & Search Visibility</option>
-        <option value="Data Analytics">Data Analytics</option>
-        <option value="Website Maintenance / Improvements">
-          Website Maintenance / Improvements
+        <option value="New Website"
+          >{t.contact.form.services["newWebsite"]}</option
+        >
+        <option value="Website Redesign">
+          {t.contact.form.services["websiteRedesign"]}
         </option>
-        <option value="Other">Other</option>
+        <option value="E-commerce">
+          {t.contact.form.services["ecommerce"]}
+        </option>
+        <option value="Web Application">
+          {t.contact.form.services["webApplication"]}
+        </option>
+        <option value="Wordpress Development">
+          {t.contact.form.services["wordpress"]}
+        </option>
+        <option value="Shopify Development">
+          {t.contact.form.services["shopify"]}
+        </option>
+        <option value="SEO & Search Visibility">
+          {t.contact.form.services["seo"]}
+        </option>
+        <option value="Data Analytics">
+          {t.contact.form.services["dataAnalytics"]}
+        </option>
+        <option value="Website Maintenance / Improvements">
+          {t.contact.form.services["maintenance"]}
+        </option>
+        <option value="Other">{t.contact.form.services["other"]}</option>
 
         <!--
             <option value="" disabled selected> How can I help you? </option>
@@ -87,16 +120,17 @@
     <div class="flex flex-col">
       <label
         for="message"
-        class="text-muted-foreground sr-only text-xs uppercase">message</label
+        class="text-muted-foreground sr-only text-xs uppercase"
+        >{t.contact.form.message}</label
       >
       <textarea
         id="message"
         name="message"
-        placeholder="Message"
+        placeholder={t.contact.form.message}
         rows="6"
         required
         class="text-foreground border-muted-foreground/20 focus:border-foreground disabled:bg-muted/10 resize-none border-b py-3 focus:outline-none disabled:opacity-40 sm:text-base md:text-lg"
-        value="fdsfsdf"></textarea>
+      ></textarea>
     </div>
 
     <!-- Honeypot -->
@@ -113,7 +147,7 @@
         id="contact-submit"
         type="submit"
         class="text-background bg-foreground hover rounded-lg px-8 py-2.5 text-base font-medium uppercase transition-opacity hover:opacity-100 disabled:opacity-50"
-        ><span id="contact-submit-text"> Send </span>
+        ><span id="contact-submit-text"> {t.contact.form.send} </span>
       </button>
     </div>
   </form>
@@ -147,6 +181,14 @@
   const serviceInput = document.getElementById("service");
   const messageInput = document.getElementById("message");
 
+  const translations = document.getElementById("contact-form-translations");
+  const messages = {
+    sending: translations.dataset.sending,
+    send: translations.dataset.send,
+    success: translations.dataset.success,
+    error: translations.dataset.error,
+  };
+
   const setSubmitting = (submitting) => {
     button.disabled = submitting;
 
@@ -159,7 +201,7 @@
     serviceInput.disabled = submitting;
     messageInput.disabled = submitting;
 
-    buttonText.textContent = submitting ? "Sending..." : "Submit";
+    buttonText.textContent = submitting ? messages.sending : messages.send;
   };
 
   const showStatus = (message, type = "success") => {
@@ -202,23 +244,19 @@
 
       const result = await response.json();
 
-      console.log("Web3Forms:", result);
-
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Something went wrong.");
       }
 
       // Success
-      showStatus("Thank you! Your message has been sent.", "success");
+      showStatus(messages.success, "success");
 
       form.reset();
     } catch (error) {
-      console.error("Contact form error:", error);
-
       // IMPORTANT:
       // Don't reset the form on failure.
       // The user keeps everything they typed.
-      showStatus("Something went wrong. Please try again.", "error");
+      showStatus(messages.error, "error");
     } finally {
       // ALWAYS restore the form after the request finishes,
       // whether it succeeded or failed.

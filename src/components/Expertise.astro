@@ -1,14 +1,16 @@
 ---
 import Heading from "./ui/Heading.astro";
 
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
 import webImage from "../../public/images/web.avif";
 import dataImage from "../../public/images/data.avif";
 import designImage from "../../public/images/design.avif";
 import { Image } from "astro:assets";
-import BodyText from "./ui/BodyText.astro";
 import PageContainer from "./common/PageContainer.astro";
 
 const servicesColors = ["#583d96", "#2d6d74", "#78434f", "#4d537f", "#6f6730"];
+
+const images = [webImage, designImage, dataImage];
 
 const services = [
   {
@@ -35,13 +37,18 @@ const services = [
     image: dataImage,
   },
 ];
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <div class="flex w-full flex-col items-center gap-8 lg:flex-row">
   <PageContainer>
     <div class="flex w-full flex-col gap-10 py-20 text-left md:py-44 lg:py-60">
       <div class="flex flex-col gap-6 md:flex-row md:justify-between">
-        <Heading level={2} class="uppercase"> What I Do </Heading>
+        <Heading level={2} class="text-start uppercase">
+          {t.services.title}
+        </Heading>
 
         <!-- <BodyText variant="base/normal" class="leading-6 md:max-w-56">
         We work across art direction, branding, editorial design, and web
@@ -50,7 +57,7 @@ const services = [
       </div>
       <ul class="mt-4 grid grid-cols-1 gap-6">
         {
-          services.map(({ title, items, image }, index) => {
+          t.services.items.map(({ title, description: items }, index) => {
             let colorIndex: number = servicesColors.length - 1;
 
             if (index < servicesColors.length) {
@@ -77,7 +84,7 @@ const services = [
                 >
                   <div class="grid h-full grid-cols-1 flex-col justify-between gap-24 md:grid-cols-4">
                     <div>
-                      <p class="text-muted-foreground/15 text-4xl font-medium tabular-nums">
+                      <p class="text-muted-foreground/15 text-start text-4xl font-medium tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </p>
                     </div>
@@ -115,7 +122,7 @@ const services = [
                     </div>
                     <div class="size-52 md:ms-auto">
                       <Image
-                        src={image}
+                        src={images[index % images.length]}
                         alt={title}
                         width={304}
                         height={304}
