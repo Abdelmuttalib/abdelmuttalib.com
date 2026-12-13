@@ -21,7 +21,7 @@ const t = useTranslations(locale);
   <PageContainer>
     <div class="flex flex-col gap-16 md:gap-28">
       <div class="flex flex-col gap-6 md:flex-row md:justify-between">
-        <Heading level={2} class="uppercase"> Blogs </Heading>
+        <Heading level={2} class="uppercase"> {t.blog.title} </Heading>
 
         <!-- <BodyText variant="base/normal" class="leading-6 md:max-w-64">
           Case studies that walk through our approach and impact.
@@ -72,11 +72,14 @@ const t = useTranslations(locale);
                         datetime={blog.data.date.toISOString()}
                         class="text-muted-foreground"
                       >
-                        {blog.data.date.toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
+                        {blog.data.date.toLocaleDateString(
+                          locale === "ar" ? "ar" : "en-US",
+                          {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          },
+                        )}
                       </time>
 
                       {/* <span class="text-muted-foreground">•</span>
