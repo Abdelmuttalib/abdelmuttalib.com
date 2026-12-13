@@ -197,7 +197,7 @@ export const PORTFOLIO_DATA = {
         "Typescript",
         "TailwindCSS",
         "shadcn ui",
-        "Stripe",
+        "shadcn registry",
       ],
       image: shadcnstyles,
       imageDark: shadcnstylesDark,
@@ -223,6 +223,7 @@ export const PORTFOLIO_DATA = {
         "Railway",
         "Prisma",
         "Stripe",
+        "Cloudinary",
       ],
       image: opulent,
       imageDark: opulentDark,
@@ -235,32 +236,6 @@ export const PORTFOLIO_DATA = {
         href: "https://opulent.vercel.app/",
       },
     },
-
-    {
-      label: "React Aria",
-      title: "React Aria",
-      description:
-        "a react component library for building accessible web apps. Built with Adobe Aria Components.",
-      techStack: [
-        "React",
-        "Nextjs",
-        "Typescript",
-        "TailwindCSS",
-        "shadcn ui",
-        "Stripe",
-      ],
-      image: reactaria,
-      imageDark: reactariaDark,
-      github: "https://github.com/Abdelmuttalib/react-aria",
-      preview: "https://www.react-aria.com/",
-      status: "Deployed",
-      logo: "",
-      link: {
-        label: "react-aria.com",
-        href: "https://www.react-aria.com/",
-      },
-    },
-
     {
       label: "Momentum",
       title: "Momentum",
@@ -286,6 +261,32 @@ export const PORTFOLIO_DATA = {
       link: {
         label: "momentum.com",
         href: "https://momentum-gamma.vercel.app/",
+      },
+    },
+    {
+      label: "React Aria",
+      title: "React Aria",
+      description:
+        "a react component library for building accessible web apps. Built with Adobe Aria Components.",
+      techStack: [
+        "React",
+        "Nextjs",
+        "Typescript",
+        "TailwindCSS",
+        "shadcn ui",
+        "React Aria",
+      ],
+      image: reactaria,
+      imageDark: reactariaDark,
+      github: "https://github.com/Abdelmuttalib/react-aria",
+      preview: "https://www.react-aria.vercel.app/",
+      // preview: "https://www.react-aria.com/",
+      status: "Deployed",
+      logo: "",
+      link: {
+        label: "react-aria.com",
+        href: "https://www.react-aria.vercel.app/",
+        // href: "https://www.react-aria.com/",
       },
     },
   ],
