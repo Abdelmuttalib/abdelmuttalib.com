@@ -1,10 +1,11 @@
 ---
-import Typography from "./Typography.astro";
+import Typography, { type TypographyVariant } from "./Typography.astro";
 import { cn } from "@/lib/utils";
 
 interface Props {
   class?: string;
   as?: keyof HTMLElementTagNameMap;
+  variant?: TypographyVariant;
 }
 
 const { class: className, as: Tag = "p", ...props } = Astro.props;
@@ -12,9 +13,9 @@ const { class: className, as: Tag = "p", ...props } = Astro.props;
 
 <Typography
   as={Tag}
-  variant="base/normal"
   tone="body"
   class={cn("font-features leading-8 text-foreground", className)}
+  variant={props.variant ?? "base/normal"}
   {...props}
 >
   <slot />

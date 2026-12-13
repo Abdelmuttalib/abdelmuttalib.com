@@ -1,13 +1,19 @@
 ---
 import Heading from "./ui/Heading.astro";
 
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
+
 import { Image } from "astro:assets";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
 import PageContainer from "./common/PageContainer.astro";
+import { getCompanyLogoName } from "@/lib/utils";
 
 const servicesColors = ["#583d96", "#2d6d74", "#78434f", "#4d537f", "#6f6730"];
 
 const experiences = PORTFOLIO_DATA.work;
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section
@@ -20,13 +26,15 @@ const experiences = PORTFOLIO_DATA.work;
     >
       <div class="flex flex-col gap-6 md:flex-row md:justify-between">
         <!-- <Heading level={1} class="uppercase"> Blog </Heading> -->
-        <Heading level={2} class="uppercase"> Experience </Heading>
+        <Heading level={2} class="text-start uppercase">
+          {t.experience.title}
+        </Heading>
 
         <a
           href="/cv"
           class="group text-muted-foreground border-border relative inline-flex items-center gap-2 border p-2 tracking-tight uppercase transition duration-300 ease-in-out hover:border-transparent hover:bg-neutral-50 sm:p-3 lg:p-4 dark:hover:bg-neutral-900"
         >
-          Download CV
+          {t.experience.downloadCV}
         </a>
         <!-- <BodyText variant="base/normal" class="leading-6 md:max-w-56">
         I'm a software developer, building interactive and seamless digital
@@ -49,20 +57,9 @@ const experiences = PORTFOLIO_DATA.work;
 
       <ul class="relative grid grid-cols-1 gap-20">
         {
-          experiences.map(
+          t.experience.jobs.map(
             (
-              {
-                title,
-                description,
-                company,
-                location,
-                badges,
-                startDate,
-                endDate,
-                startYear,
-                endYear,
-                desc,
-              },
+              { position: title, company, period, responsibilities: desc },
               index,
             ) => {
               let colorIndex: number = servicesColors.length - 1;
@@ -98,8 +95,11 @@ const experiences = PORTFOLIO_DATA.work;
                               <div class="flex items-center gap-2">
                                 <div class="size-5">
                                   <Image
-                                    src={"/images/companies/" + company.logo}
-                                    alt={company.name}
+                                    src={
+                                      "/images/companies/" +
+                                      getCompanyLogoName(company)
+                                    }
+                                    alt={company}
                                     width={30}
                                     height={30}
                                     loading="eager"
@@ -109,7 +109,7 @@ const experiences = PORTFOLIO_DATA.work;
                                   />
                                 </div>
                                 <h4 class="text-foreground/70 text-xl">
-                                  {company.name}
+                                  {company}
                                 </h4>
                               </div>
                             </div>
@@ -128,9 +128,10 @@ const experiences = PORTFOLIO_DATA.work;
                         </div>
                       </div>
 
-                      <div class="order-first md:order-last md:ms-auto">
-                        <p class="text-foreground text-2xl">
-                          {startYear} - {endYear}
+                      <div class="order-first text-start md:order-last md:ms-auto">
+                        <p class="text-foreground text-lg md:text-2xl">
+                          {/* {startYear} - {endYear} */}
+                          {period}
                         </p>
                       </div>
                     </div>

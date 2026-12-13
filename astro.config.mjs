@@ -8,6 +8,15 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   integrations: [react()],
+  i18n: {
+    defaultLocale: "en",
+
+    locales: ["en", "ar"],
+
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   vite: {
     resolve: {
       alias: {

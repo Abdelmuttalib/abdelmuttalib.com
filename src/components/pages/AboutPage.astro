@@ -1,0 +1,93 @@
+---
+import PageContainer from "@/components/common/PageContainer.astro";
+import Contact from "@/components/contact.astro";
+import Experience from "@/components/Experience.astro";
+import Expertise from "@/components/Expertise.astro";
+import BodyText from "@/components/ui/BodyText.astro";
+import Heading from "@/components/ui/Heading.astro";
+import Typography from "@/components/ui/Typography.astro";
+import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<Layout
+  title="About"
+  description="Send me a message."
+  locale={locale}
+  translations={t}
+>
+  <main id="main-content" class="grid grid-cols-1 py-32">
+    <PageContainer>
+      <header class="flex w-full flex-col gap-4">
+        <div
+          class="flex flex-col gap-10 md:flex-row md:justify-between md:gap-6"
+        >
+          <Heading level={1} class="uppercase">
+            {t.about.title}
+          </Heading>
+
+          <div>
+            <Image
+              src="https://avatars.githubusercontent.com/u/54845047?v=4"
+              alt={t.about.me}
+              width={460 / 3}
+              height={460 / 3}
+              class="rounded-2xl object-cover grayscale"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <!-- <BodyText variant="base/normal" class="leading-6 md:max-w-xs">
+          Tell me about your project.
+        </BodyText> -->
+        </div>
+      </header>
+      <div class="grid grid-cols-1 gap-28 py-32">
+        <div class="grid w-full gap-6">
+          <div class="flex flex-wrap justify-between gap-12">
+            <div class="flex flex-col gap-6">
+              <Heading
+                level={6}
+                class="max-w-4xl leading-tight md:leading-tight"
+              >
+                {t.about.subtitle}
+              </Heading>
+            </div>
+            <!-- <div>
+              <Image
+                src="https://avatars.githubusercontent.com/u/54845047?v=4"
+                alt={t.about.me}
+                width={460 / 3}
+                height={460 / 3}
+                class="rounded-2xl object-cover grayscale"
+                loading="eager"
+                decoding="async"
+              />
+            </div> -->
+          </div>
+
+          <div class="flex max-w-2xl flex-col gap-6">
+            <Typography as="p" variant="2xl/normal" class="tracking-tight">
+              {t.about.description}
+            </Typography>
+
+            <p class="text-muted-foreground text-xl">
+              {t.about.details}
+            </p>
+          </div>
+        </div>
+      </div>
+    </PageContainer>
+
+    <Expertise />
+
+    <Experience />
+
+    <Contact />
+  </main>
+</Layout>

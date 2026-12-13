@@ -47,11 +47,11 @@ export const siteConfig = {
 
 /** Header navigation. Add or remove entries freely; the header renders them in order. */
 export const navigation = [
-  { label: "About", href: "/about/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: "/contact/" },
-  { label: "CV", href: "/cv/" },
+  { key: "about", label: "About", href: "/about/" },
+  { key: "projects", label: "Projects", href: "/projects/" },
+  { key: "blog", label: "Blog", href: "/blog/" },
+  { key: "contact", label: "Contact", href: "/contact/" },
+  { key: "cv", label: "CV", href: "/cv/" },
 ];
 
 /** Secondary navigation rendered in the footer. */

@@ -1,0 +1,9 @@
+---
+import HomePage from "../../components/pages/HomePage.astro";
+import { getLocaleFromUrl, useTranslations } from "../../i18n/utils";
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<HomePage locale={locale} translations={t} />

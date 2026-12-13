@@ -8,31 +8,40 @@ import Underline from "./common/Underline.astro";
 import Expertise from "./Expertise.astro";
 import PageContainer from "./common/PageContainer.astro";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+
+import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 ---
 
 <section id="home" class="text-foreground mt-12 md:mt-0">
   <div class="flex flex-col gap-32 space-y-8 py-20 pb-14 md:py-44 lg:py-60">
     <PageContainer>
-      <div class="space-y-4 text-left">
+      <div class="space-y-4 text-left lg:space-y-6">
         <p
-          class="text-md text-muted-foreground tracking-tight text-balance uppercase md:text-lg"
+          class="text-md text-muted-foreground text-start tracking-tight text-balance uppercase md:text-lg"
         >
-          Hi, I'm Abdelmuttalib Ahmed, <span
-            class="text-foreground font-medium"
-          >
-            Software Developer
-          </span>
+          <!-- Hi, I'm Abdelmuttalib Ahmed -->
+          {t.hero.greeting}
         </p>
-        <div class="flex flex-col gap-8 md:gap-14">
-          <Heading
-            level={4}
-            class="max-w-4xl leading-snug text-pretty md:leading-snug"
-            as="h1"
-          >
-            <!-- Software Developer -->
-            Transforming ideas into interactive and seamless digital experiences with
-            cutting-edge <span class="text-foreground">software</span> development.
-          </Heading>
+        <div class="flex flex-col gap-8 md:gap-12">
+          <div class="flex flex-col gap-4">
+            <Heading
+              level={5}
+              class="text-muted-foreground max-w-4xl text-start leading-snug text-pretty md:leading-snug"
+              as="h1"
+              ><span class="text-foreground"> {t.hero.title} </span>
+            </Heading>
+
+            <Heading
+              level={6}
+              class="text-foreground/60 max-w-4xl text-start leading-snug text-pretty md:leading-snug"
+              as="h2"
+            >
+              {t.hero.description}
+            </Heading>
+          </div>
           <p
             class="text-md text-foreground max-w-3xl tracking-tight md:text-3xl"
           >
@@ -59,9 +68,10 @@ import { PORTFOLIO_DATA } from "@/data/portfolio-data";
             PORTFOLIO_DATA.contact.tel ? (
               <a
                 href={`tel:${PORTFOLIO_DATA.contact.tel}`}
+                dir=""
                 class="group text-foreground bg-muted relative inline-flex items-center gap-2 p-2 text-lg tracking-tight hover:bg-neutral-100 sm:p-3 lg:p-4 dark:bg-neutral-900 dark:hover:bg-neutral-800"
               >
-                <span> {PORTFOLIO_DATA.contact.tel} </span>
+                <span dir="ltr"> {PORTFOLIO_DATA.contact.tel} </span>
               </a>
             ) : null
           }
@@ -75,8 +85,9 @@ import { PORTFOLIO_DATA } from "@/data/portfolio-data";
                 rel="noreferrer"
                 class="group text-foreground relative inline-flex items-center gap-2 uppercase"
               >
-                <span class="font-medium"> {social.name} </span>
-                <ArrowIcon class="size-5" />
+                <SocialIcon platform={social.iconId as any} class="size-5" />
+                <span class="font-medium">{social.name}</span>
+                <ArrowIcon class="text-muted-foreground size-4.5 rtl:-rotate-90" />
                 <Underline />
               </a>
             ))

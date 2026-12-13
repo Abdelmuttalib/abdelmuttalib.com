@@ -1,0 +1,27 @@
+---
+import "../../styles/global.css";
+import { Locale } from "@/i18n/translations";
+import Layout from "@/layouts/Layout.astro";
+import Home from "../home.astro";
+import Expertise from "../Expertise.astro";
+import Experience from "../Experience.astro";
+import Projects from "../projects.astro";
+import Blogs from "../blogs.astro";
+import Contact from "../contact.astro";
+
+interface Props {
+  locale: Locale;
+  translations: (typeof import("@/i18n/translations").translations)[Locale];
+}
+
+const { locale, translations: t } = Astro.props;
+---
+
+<Layout title={t.meta.title} locale={locale} translations={t}>
+  <Home />
+  <Expertise />
+  <Experience />
+  <Projects />
+  <Blogs />
+  <Contact />
+</Layout>
