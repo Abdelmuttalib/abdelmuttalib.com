@@ -1,5 +1,5 @@
 ---
-import CVSection from "@/components/common/CVSection.astro";
+import CVPrintSection from "@/components/common/CVPrintSection.astro";
 import MailIcon from "@/components/icons/MailIcon.astro";
 import PhoneIcon from "@/components/icons/PhoneIcon.astro";
 import ProjectCard from "@/components/common/ProjectCard.astro";
@@ -9,6 +9,7 @@ import { Image } from "astro:assets";
 import ArrowIcon from "@/components/icons/ArrowIcon.astro";
 import SocialIcon from "@/components/icons/SocialIcon.astro";
 import { getLocaleFromUrl, useTranslations } from "@/i18n/utils";
+import CVSection from "../common/CVSection.astro";
 
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
@@ -26,7 +27,238 @@ const t = useTranslations(locale);
     dir="ltr"
   >
     <div
-      class="mx-auto w-full max-w-2xl space-y-12 dark:bg-transparent print:space-y-6"
+      class="mx-auto w-full max-w-6xl space-y-12 dark:bg-transparent print:hidden print:space-y-6"
+    >
+      <div
+        class="flex flex-col justify-between gap-8 py-8 sm:flex-row sm:gap-16 sm:py-0"
+      >
+        <h1 class="text-muted-foreground w-full max-w-56">
+          {PORTFOLIO_DATA.name}
+        </h1>
+        <div class="text-muted-foreground w-full">
+          <p
+            class="text-foreground w-full max-w-2xl text-2xl leading-12 text-pretty lg:text-3xl"
+          >
+            {PORTFOLIO_DATA.about}
+          </p>
+
+          <div
+            class="text-muted-foreground mt-8 flex gap-3 text-sm print:hidden"
+          >
+            {
+              PORTFOLIO_DATA.contact.email ? (
+                <a
+                  href={`mailto:${PORTFOLIO_DATA.contact.email}`}
+                  class="bg-muted text-muted-foreground inline-flex size-11 items-center justify-center rounded-sm font-mono text-sm"
+                >
+                  <MailIcon class="size-6" />
+                  <span class="sr-only">Email</span>
+                </a>
+              ) : null
+            }
+            {
+              PORTFOLIO_DATA.contact.tel ? (
+                <a
+                  href={`tel:${PORTFOLIO_DATA.contact.tel}`}
+                  class="bg-muted text-muted-foreground inline-flex size-11 items-center justify-center rounded-sm font-mono text-sm"
+                >
+                  <PhoneIcon class="size-6" />
+                  <span class="sr-only">Phone</span>
+                </a>
+              ) : null
+            }
+            {
+              PORTFOLIO_DATA.contact.social.map((social) => (
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="bg-muted text-muted-foreground inline-flex size-11 items-center justify-center rounded-sm font-mono text-sm"
+                >
+                  <SocialIcon platform={social.iconId} class="size-6" />
+                  <span class="sr-only">{social.name}</span>
+                  <span class="sr-only">{social.url}</span>
+                </a>
+              ))
+            }
+          </div>
+          <div
+            class="text-muted-foreground hidden flex-col gap-x-1 font-mono text-sm print:flex"
+          >
+            {
+              PORTFOLIO_DATA.contact.email ? (
+                <a href={`mailto:${PORTFOLIO_DATA.contact.email}`}>
+                  <span class="underline">{PORTFOLIO_DATA.contact.email}</span>
+                </a>
+              ) : null
+            }
+            {
+              PORTFOLIO_DATA.contact.tel ? (
+                <a href={`tel:${PORTFOLIO_DATA.contact.tel}`}>
+                  <span class="underline">{PORTFOLIO_DATA.contact.tel}</span>
+                </a>
+              ) : null
+            }
+            {
+              PORTFOLIO_DATA.contact.social.map((social) => (
+                <a href={social.url}>
+                  <span class="underline">{social.name}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- <Avatar class="size-28">
+          <AvatarImage
+            alt={PORTFOLIO_DATA.name}
+            src={PORTFOLIO_DATA.avatarUrl}
+          />
+          <AvatarFallback>{PORTFOLIO_DATA.initials}</AvatarFallback>
+        </Avatar> -->
+      </div>
+      <!-- <CVSection class="flex flex-col sm:flex-row gap-16">
+        <h2 class="text-muted-foreground w-full max-w-56">About</h2>
+        <p class="text-foreground text-base leading-10 text-pretty lg:text-xl">
+          {PORTFOLIO_DATA.summary}
+        </p>
+      </CVSection> -->
+
+      <div class="bg-border/70 block h-px w-full"></div>
+
+      <CVSection class="flex flex-col gap-8 sm:flex-row sm:gap-16">
+        <h2 class="text-muted-foreground w-full max-w-56">Work Experience</h2>
+        <ul class="grid w-full grid-cols-1 gap-12 print:gap-2">
+          {
+            PORTFOLIO_DATA.work.map((work) => {
+              return (
+                <div class="flex flex-col gap-6">
+                  <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-2 text-base sm:flex-row sm:items-center sm:justify-between">
+                      <h3 class="mt-1 text-2xl leading-none">{work.title}</h3>
+
+                      <div class="text-muted-foreground text-sm tabular-nums lg:text-base">
+                        {work.startYear} - {work.endYear}
+                      </div>
+                    </div>
+
+                    <h4 class="text-foreground/70 inline-flex gap-x-2 text-sm leading-none lg:text-base">
+                      <a
+                        href={work.company.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="text-foreground/70 inline-flex items-center gap-2 text-sm hover:underline lg:text-base"
+                      >
+                        <span>
+                          <Image
+                            src={"/images/companies/" + work.company.logo}
+                            alt={work.company.name}
+                            width={14}
+                            height={14}
+                            loading="eager"
+                            decoding="async"
+                            class="rounded-xs"
+                          />
+                        </span>
+                        <span>
+                          <span>{work.company.name}</span>{" "}
+                          <ArrowIcon class="inline size-3" />
+                        </span>
+                      </a>
+                    </h4>
+                  </div>
+                  <div class="text-foreground/80 lg:text-lg">
+                    {work.description}
+                  </div>
+                  <ul class="text-muted-foreground grid gap-4 text-sm lg:text-base">
+                    {work.desc.map((item, index) => (
+                      <li class="flex items-center">
+                        <span class="text-muted-foreground">•</span>
+                        <span class="ms-1">{item}</span>
+                        {/* {index < work.desc.length - 1 && ","} */}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })
+          }
+        </ul>
+      </CVSection>
+
+      <div class="bg-border/70 block h-px w-full"></div>
+
+      <CVSection class="flex flex-col gap-8 sm:flex-row sm:gap-16">
+        <h2 class="text-muted-foreground w-full max-w-56">Education</h2>
+        <div class="w-full">
+          {
+            PORTFOLIO_DATA.education.map((education) => {
+              return (
+                <div class="flex flex-col gap-2">
+                  <div>
+                    <div class="flex flex-col gap-2 text-base sm:flex-row sm:items-center sm:justify-between">
+                      <h3 class="text-lg leading-none lg:text-xl">
+                        {education.degree}
+                      </h3>
+                      <div class="text-muted-foreground text-sm tabular-nums lg:text-base">
+                        {education.start} - {education.end}
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-muted-foreground text-sm lg:text-base">
+                    {education.school}
+                  </p>
+                </div>
+              );
+            })
+          }
+        </div>
+      </CVSection>
+
+      <div class="bg-border/70 block h-px w-full"></div>
+
+      <CVSection class="flex flex-col gap-8 sm:flex-row sm:gap-16">
+        <h2 class="text-muted-foreground w-full max-w-56">Skills</h2>
+        <div class="flex w-full flex-wrap gap-2">
+          {
+            PORTFOLIO_DATA.skills.map((skill, index) => {
+              return (
+                <span class="text-foreground bg-border/20 border-border/40 inline-flex rounded-md border px-1.5 py-1">
+                  {skill}
+                  {/* {index < PORTFOLIO_DATA.skills.length - 1 && ","} */}
+                  {/* , */}
+                  {/* • */}
+                </span>
+              );
+            })
+          }
+        </div>
+      </CVSection>
+
+      <div class="bg-border/70 block h-px w-full"></div>
+
+      <CVSection class="flex scroll-mb-16 flex-col gap-8 sm:flex-row sm:gap-16">
+        <h2 class="text-muted-foreground w-full max-w-56">Projects</h2>
+        <div
+          class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1 print:grid-cols-1 print:gap-2"
+        >
+          {
+            PORTFOLIO_DATA.projects.map((project) => {
+              return (
+                <ProjectCard
+                  title={project.title}
+                  description={project.description}
+                  tags={project.techStack as unknown as string[]}
+                  link={"link" in project ? project.link.href : undefined}
+                />
+              );
+            })
+          }
+        </div>
+      </CVSection>
+    </div>
+    <div
+      class="mx-auto hidden w-full max-w-2xl space-y-12 dark:bg-transparent print:block print:space-y-6"
     >
       <div class="flex justify-between">
         <div class="flex-1 space-y-4">
@@ -133,13 +365,13 @@ const t = useTranslations(locale);
           <AvatarFallback>{PORTFOLIO_DATA.initials}</AvatarFallback>
         </Avatar> -->
       </div>
-      <CVSection>
+      <CVPrintSection>
         <h2 class="text-xl font-medium">About</h2>
         <p class="text-muted-foreground font-mono text-sm text-pretty">
           {PORTFOLIO_DATA.summary}
         </p>
-      </CVSection>
-      <CVSection>
+      </CVPrintSection>
+      <CVPrintSection>
         <h2 class="text-xl font-medium">Work Experience</h2>
         <ul class="grid grid-cols-1 gap-8 print:gap-2">
           {
@@ -197,8 +429,8 @@ const t = useTranslations(locale);
             })
           }
         </ul>
-      </CVSection>
-      <CVSection>
+      </CVPrintSection>
+      <CVPrintSection>
         <h2 class="text-xl font-medium">Education</h2>
         {
           PORTFOLIO_DATA.education.map((education) => {
@@ -217,8 +449,8 @@ const t = useTranslations(locale);
             );
           })
         }
-      </CVSection>
-      <CVSection>
+      </CVPrintSection>
+      <CVPrintSection>
         <h2 class="text-xl font-medium">Skills</h2>
         <div class="flex flex-wrap gap-1">
           {
@@ -234,9 +466,9 @@ const t = useTranslations(locale);
             })
           }
         </div>
-      </CVSection>
+      </CVPrintSection>
 
-      <CVSection class="scroll-mb-16">
+      <CVPrintSection class="scroll-mb-16">
         <h2 class="text-xl font-medium">Projects</h2>
         <div
           class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-2 print:grid-cols-1 print:gap-2"
@@ -254,7 +486,7 @@ const t = useTranslations(locale);
             })
           }
         </div>
-      </CVSection>
+      </CVPrintSection>
     </div>
   </main>
 </Layout>
