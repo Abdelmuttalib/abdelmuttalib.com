@@ -30,7 +30,7 @@ export const translations = {
 
     hero: {
       greeting: "Hi, I'm Abdelmuttalib Ahmed",
-      title: "Software Developer",
+      title: "Software Developer & Data Analyst",
       description:
         "Building interactive and seamless digital experiences with cutting-edge software development.",
     },
@@ -260,7 +260,7 @@ export const translations = {
 
     hero: {
       greeting: "مرحباً، أنا عبدالمطلب أحمد",
-      title: "مطور برمجيات",
+      title: "مطور برمجيات ومحلل بيانات",
       description:
         "أعمل على بناء تجارب رقمية تفاعلية وسلسة باستخدام أحدث تقنيات تطوير البرمجيات.",
     },
