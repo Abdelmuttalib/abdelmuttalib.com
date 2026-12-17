@@ -8,6 +8,6 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<section class={cn("flex min-h-0 flex-col gap-y-3", className)}>
+<section class={cn("flex min-h-0 flex-col gap-y-3 py-6", className)}>
   <slot />
 </section>
